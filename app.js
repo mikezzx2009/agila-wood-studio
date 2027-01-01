@@ -173,23 +173,27 @@ if($('incense'))drawIncense();
 async function transformWood(){
  const surface=$('matter'),g=surface.getContext('2d'),images=[$('timber'),$('strand')];
  for(let i=1;i<=5;i++){
-   const img=new Image();img.src='assets/form-'+i+'.svg';images.push(img);
+   const img=new Image();img.src='assets/edge-'+i+'.svg';images.push(img);
  }
  await Promise.all(images.map(i=>i.decode()));
  const grid=document.createElement('canvas');grid.width=540;grid.height=360;
  const gc=grid.getContext('2d',{willReadFrequently:true});
  function isolate(image){
    const sprite=document.createElement('canvas');sprite.width=540;sprite.height=360;
-   const ctx=sprite.getContext('2d');ctx.drawImage(image,0,0);
+   const ctx=sprite.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(image,0,0,540,360);
    const pixels=ctx.getImageData(0,0,540,360);
-   for(let i=3;i<pixels.data.length;i+=4)pixels.data[i]=(pixels.data[i]-181)*5.6;
+   const edge=image.id?128:144;
+   for(let i=3;i<pixels.data.length;i+=4){
+     const t=Math.max(0,Math.min(1,(pixels.data[i]-edge)/(246-edge)));
+     pixels.data[i]=255*t*t*(3-2*t);
+   }
    ctx.putImageData(pixels,0,0);
    return sprite;
  }
  images[0]=isolate(images[0]);
  const arrangement=document.createElement('canvas');
  arrangement.width=960;arrangement.height=640;
- const scene=arrangement.getContext('2d');
+ const scene=arrangement.getContext('2d');scene.imageSmoothingQuality='high';
  images.slice(1).forEach((img,i)=>{
    const x=160+320*(i%3),y=160+320*Math.floor(i/3);
    const width=[292,464,470,448,464,422][i],height=width*2/3;
@@ -249,3 +253,27 @@ async function transformWood(){
  paint(performance.now());
 }
 if($('matter'))transformWood().catch(()=>{$('matter').replaceWith($('timber'));$('timber').hidden=false;$('timber').style.width='100%'})
+
+if($('record')){
+ let entries=[];
+ try{entries=JSON.parse(localStorage.getItem('agila-notes')||'[]');if(!Array.isArray(entries))entries=[]}catch{}
+ function historyRows(){
+   $('historyList').replaceChildren();
+   entries.forEach((entry,i)=>{
+     const block=document.createElement('details'),head=document.createElement('summary'),copy=document.createElement('p'),remove=document.createElement('button');
+     head.textContent=entry.batch;copy.textContent='First impression · '+entry.first+'\nOn returning · '+entry.later;copy.style.whiteSpace='pre-line';
+     remove.textContent='Remove entry';remove.onclick=()=>{entries.splice(i,1);writeNotes()};
+     block.append(head,copy,remove);$('historyList').append(block)
+   })
+ }
+ function writeNotes(){
+   try{localStorage.setItem('agila-notes',JSON.stringify(entries));$('message').textContent='Notebook updated on this device.'}catch{$('message').textContent='Storage unavailable. Changes are temporary.'}
+   historyRows()
+ }
+ $('record').onclick=()=>{
+   const batch=$('batch').value.trim(),first=$('first').value.trim(),later=$('later').value.trim();
+   if(!batch||!(first||later)){$('message').textContent='Include a sample name and at least one observation.';return}
+   entries.unshift({batch,first,later});writeNotes();['batch','first','later'].forEach(id=>$(id).value='')
+ };
+ historyRows()
+}
