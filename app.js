@@ -1,56 +1,9 @@
-const products = [
-  {name:'Agarwood Bead Bracelet', category:'Bracelets', image:1, description:'Rounded wooden beads reveal natural grain for everyday wear.'},
-  {name:'Agarwood Chips', category:'Incense Wood', image:2, description:'Examine the natural grain of these incense wood chips.'},
-  {name:'Incense & Bronze Holder', category:'Accessories', image:3, description:'A simple bronze-toned holder for quiet incense rituals.'},
-  {name:'Carved Agarwood Pendant', category:'Pendants', image:4, description:'Detailed carving brings the wood grain to life.'},
-  {name:'Agarwood Fragrance Oil', category:'Fragrance Oil', image:5, description:'A fragrance oil presented in an amber glass bottle.'},
-  {name:'Raw Agarwood Display Piece', category:'Incense Wood', image:6, description:'An irregular raw piece showcasing naturally formed textures.'}
-];
-const slides = [
-  {title:'The scent of<br><em>agarwood</em>', sub:'From a strand of beads to a curl of incense, explore the many forms of one fragrant wood.', label:'AGILA WOOD STUDIO', image:'hero.jpg', target:'#about'},
-  {title:'Grain by <em>grain</em>', sub:'Explore the grain and warm texture of agarwood beads.', label:'WOOD BEADS', image:'product-1.jpg', target:'#shop', filter:'Bracelets'},
-  {title:'A daily <em>ritual</em>', sub:'Discover your own ritual through incense and its accessories.', label:'DAILY INCENSE', image:'product-3.jpg', target:'#shop', filter:'Accessories'},
-  {title:'Raw <em>agarwood</em>', sub:'Explore the distinctive forms of raw agarwood.', label:'AGARWOOD MATERIALS', image:'product-6.jpg', target:'#shop', filter:'Incense Wood'},
-  {title:'Carved in <em>wood</em>', sub:'Explore carved agarwood and wearable pieces.', label:'CRAFTED IN WOOD', image:'product-4.jpg', target:'#shop', filter:'Pendants'}
-];
-const $ = id => document.getElementById(id);
-let slide = 0, filter = 'all', bag = [];
+const products=[{"name":"Agarwood Bead Bracelet","category":"Bracelets","image":1,"description":"Rounded wooden beads reveal natural grain for everyday wear."},{"name":"Agarwood Chips","category":"Incense Wood","image":2,"description":"Examine the natural grain of these incense wood chips."},{"name":"Incense & Bronze Holder","category":"Accessories","image":3,"description":"A simple bronze-toned holder for quiet incense rituals."},{"name":"Carved Agarwood Pendant","category":"Pendants","image":4,"description":"Detailed carving brings the wood grain to life."},{"name":"Agarwood Fragrance Oil","category":"Fragrance Oil","image":5,"description":"A fragrance oil presented in an amber glass bottle."},{"name":"Raw Agarwood Display Piece","category":"Incense Wood","image":6,"description":"An irregular raw piece showcasing naturally formed textures."}];
+const routes=["agarwood-bead-bracelet","agarwood-chips","incense-and-bronze-holder","carved-agarwood-pendant","agarwood-fragrance-oil","raw-agarwood-display-piece"];
+const $=id=>document.getElementById(id);
+let bag=[];
 try { bag = JSON.parse(localStorage.getItem('agila-bag') || '[]').filter(i => Number.isInteger(i) && products[i]); } catch {}
-function showSlide(i) {
-  slide = (i + slides.length) % slides.length;
-  const s = slides[slide];
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    document.querySelector('.scene').animate([{opacity:.12,clipPath:'inset(0 0 0 42%)'},{opacity:1,clipPath:'inset(0 0 0 0)'}],{duration:950,easing:'cubic-bezier(.2,.7,.2,1)'});
-    document.querySelector('.hero-copy').animate([{opacity:0,translate:'0 22px'},{opacity:1,translate:'0 0'}],{duration:800});
-  }
-  document.querySelector('.scene').classList.toggle('opening',slide===0);
-  $('heroLink').innerHTML=slide?'View Collection →':'Our Story ↓';
-  document.querySelector('.browse').hidden=slide!==0;
-  document.querySelector('.scene').style.backgroundImage = 'url("assets/' + s.image + '")';
-  $('heroTitle').innerHTML = s.title;
-  $('heroSub').textContent = s.sub;
-  $('eyebrow').textContent = s.label;
-  $('heroLink').href = s.target;
-  $('heroLink').dataset.filter = s.filter || 'all';
-  [...$('dots').children].forEach((b,n) => { b.classList.toggle('active',n===slide); b.setAttribute('aria-current',n===slide?'true':'false'); });
-}
-slides.forEach((s,i) => {
-  const b = document.createElement('button');
-  b.setAttribute('aria-label','Slide '+(i+1)+'');
-  b.onclick = () => showSlide(i);
-  $('dots').append(b);
-});
-showSlide(0);
-function card(i) {
-  const p=products[i];
-  return '<article class="product"><button data-product="'+i+'"><div class="image"><img src="assets/product-'+p.image+'.jpg" alt="'+p.name+'" loading="lazy"></div><h3>'+p.name+'</h3><p>View piece ↗</p></button></article>';
-}
-function renderShop(){
-  $('shopGrid').innerHTML=products.map((p,i)=>filter==='all'||p.category===filter?card(i):'').join('');
-  $('filters').innerHTML=['all','Bracelets','Incense Wood','Accessories','Pendants','Fragrance Oil'].map(f=>'<button data-filter="'+f+'" class="'+(f===filter?'active':'')+'">'+(f==='all'?'All':f)+'</button>').join('');
-}
 
-renderShop();
 function openPanel(title,html){
   $('panelTitle').textContent=title;
   $('panelBody').innerHTML=html;
@@ -61,7 +14,7 @@ function updateBag(){try{localStorage.setItem('agila-bag',JSON.stringify(bag));}
 function showBag(){
   const rows=[...new Set(bag)].map(i=>{
     const item=products[i], count=bag.filter(id=>id===i).length;
-    return `<div class="panel-row"><img src="assets/product-${item.image}.jpg" alt=""><div>${item.name}</div><button aria-label="Decrease ${item.name}" data-remove="${bag.indexOf(i)}">−</button>${count}<button aria-label="Increase ${item.name}" data-add="${i}">+</button></div>`;
+    return `<div class="panel-row"><div>${item.name}</div><button aria-label="Decrease ${item.name}" data-remove="${bag.indexOf(i)}">−</button>${count}<button aria-label="Increase ${item.name}" data-add="${i}">+</button></div>`;
   });
   openPanel('Shopping Bag',(bag.length?rows.join('')+'<p>Your selection stays in this browser.</p>':'<p>Your shopping bag is empty.</p>')+'<button class="action" id="continueShop">Browse Pieces</button>');
 }
@@ -102,82 +55,36 @@ matchMedia('(min-width: 1101px)').addEventListener('change',e=>{if(e.matches)set
 document.addEventListener('click',e=>{
   if(!e.target.closest('nav') && !e.target.closest('#menuOpen') && $('nav').classList.contains('open'))setMenu(false);
   const p=e.target.closest('[data-product]');
-  if(p){showPiece(Number(p.dataset.product));return;}
+  if(p){location.href=routes[Number(p.dataset.product)]+'.html';return;}
   const add=e.target.closest('[data-add]');
   if(add){bag.push(Number(add.dataset.add));updateBag();showBag();return;}
   const remove=e.target.closest('[data-remove]');
   if(remove){bag.splice(Number(remove.dataset.remove),1);updateBag();showBag();return;}
-  if(e.target.id==='continueShop'){$('panel').close();location.hash='shop';return;}
-  const f=e.target.closest('[data-filter]');
-  if(f){filter=f.dataset.filter;renderShop();}
+  if(e.target.id==='continueShop'){$('panel').close();location.href='collection.html';return;}
   if(e.target.closest('nav a'))setMenu(false);
 });
 
-let origin;
-$('hero').addEventListener('touchstart',e=>{origin=e.touches[0];},{passive:true});
-$('hero').addEventListener('touchend',e=>{
-  if(!origin)return;
-  const end=e.changedTouches[0],dx=end.clientX-origin.clientX;
-  if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(end.clientY-origin.clientY)*1.5)showSlide(slide-Math.sign(dx));
-  origin=null;
-},{passive:true});
 
 const saved=new Set();
 try{for(const i of JSON.parse(localStorage.getItem('agila-saved')||'[]'))if(Number.isInteger(i)&&products[i])saved.add(i)}catch{}
+
 function renderSaved(){
-  $('savedList').innerHTML=saved.size?[...saved].map(card).join(''):'<p>Select Save on any piece to keep it here on this device. <a href="#shop" data-filter="all">Browse the collection →</a></p>';
+  if($('savedList'))$('savedList').innerHTML=[...saved].map(i=>'<div class="panel-row"><a href="'+routes[i]+'.html">'+products[i].name+' ↗</a><button data-unsave="'+i+'">Remove</button></div>').join('')||'<p>Save a piece from its detail page to keep it here. <a href="collection.html">Browse pieces →</a></p>';
 }
-renderSaved();
-const notes=[
-  'Turn each bead to see how the bands of grain change around its curve.',
-  'Look along the thin edges for the contrast between pale fibres and darker streaks.',
-  'Pair the holder with a heat-resistant tray to catch falling ash. Never leave burning incense unattended.',
-  'Side lighting brings out the contrast between raised details and recessed lines.',
-  'Keep the bottle upright, tightly closed and away from direct sunlight.',
-  'Try a low shelf with a plain background to bring the irregular outline into focus.'
-];
-const slug=i=>products[i].name.toLowerCase().replace(/ & /g,' and ').replaceAll(' ','-');
-function showPiece(i){
-  const p=products[i];
-  openPanel(p.name,`<img src="assets/product-${p.image}.jpg" alt="${p.name}"><p>${p.category}</p><p>${p.description} ${notes[i]}</p><button class="action" data-add="${i}">Add to Bag</button><button id="savePiece" class="secondary">${saved.has(i)?'Unsave':'Save'}</button><button class="secondary" id="sharePiece">Copy Link</button><p id="feedback" role="status"></p>`);
-  $('savePiece').onclick=e=>{
-    if(saved.has(i))saved.delete(i);else saved.add(i);
-    e.currentTarget.textContent=saved.has(i)?'Unsave':'Save';
-    renderSaved();
-    $('feedback').textContent=saved.has(i)?'Added to Saved Pieces.':'Removed from Saved Pieces.';
-    try{localStorage.setItem('agila-saved',JSON.stringify([...saved]))}catch{$('feedback').textContent='Changes only last until you reload.'}
-  };
-  $('sharePiece').onclick=async()=>{
-    const url='https://agilawoodstudio.com/#piece/'+slug(i), feedback=$('feedback');
-    try{await navigator.clipboard.writeText(url);feedback.textContent='Link copied.'}catch{feedback.textContent=url}
-  };
+function persist(){try{localStorage.setItem('agila-saved',JSON.stringify([...saved]))}catch{}renderSaved()}
+document.addEventListener('click',e=>{if(e.target.hasAttribute('data-unsave')){saved.delete(+e.target.dataset.unsave);persist()}});
+const save=$('savePiece');
+function reflect(){if(save){save.textContent=saved.has(+save.dataset.index)?'Unsave':'Save';save.setAttribute('aria-pressed',String(saved.has(+save.dataset.index)))}}
+if(save){
+ const i=+save.dataset.index;
+ save.onclick=()=>{if(saved.has(i))saved.delete(i);else saved.add(i);persist();reflect()};
+ $('sharePiece').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('feedback').textContent='Link copied.'}catch{$('feedback').textContent=location.href}};
 }
-function openShared(){
-  const i=products.findIndex((_,n)=>location.hash==='#piece/'+slug(n));
-  if(i>=0)showPiece(i);
-}
-window.addEventListener('hashchange',openShared);
-openShared();
-$('panel').addEventListener('close',()=>{if(location.hash.startsWith('#piece/'))history.replaceState(null,'','#shop')});
-
-const entries=[
-  [0,'The first turn',$('passage').textContent,'View the bracelet'],
-  [5,'A shadow on the shelf','Move a piece of raw wood from the centre of a shelf to the edge of a window. As the sun moves, the hollows deepen and a second silhouette stretches out behind the first. Leave a little space around it.','Study the raw wood'],
-  [2,'After the smoke','An empty holder sits beside a book. The last thread of smoke has gone, but a faint trace of the incense hangs in the room. Step outside for a minute. What do you notice when you come back?','Explore the incense holder']
-];
-const times=document.querySelectorAll('.times button');
-times.forEach((button,n)=>button.onclick=()=>{
-  const [i,title,copy,link]=entries[n];
-  times.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-  $('plate').src='assets/product-'+products[i].image+'.jpg';
-  $('plate').alt=products[i].name;
-  $('chapter').textContent=title;
-  $('passage').textContent=copy;
-  $('encounter').dataset.product=i;
-  $('encounter').textContent=link+' ↗';
-});
-
+window.addEventListener('pageshow',()=>{try{bag=JSON.parse(localStorage.getItem('agila-bag')||'[]').filter(i=>Number.isInteger(i)&&products[i]);saved.clear();JSON.parse(localStorage.getItem('agila-saved')||'[]').forEach(i=>{if(Number.isInteger(i)&&products[i])saved.add(i)})}catch{}updateBag();reflect();renderSaved()});
+if(location.hash.startsWith('#piece/')&&routes.includes(location.hash.slice(7)))location.replace(location.hash.slice(7)+'.html');
 const film=document.querySelector('video'),play=$('playFilm'),statusLine=document.querySelector('figcaption');
+
+if(film){
 film.addEventListener('play',()=>play.hidden=true);
 play.onclick=async()=>{
   play.disabled=true;
@@ -199,17 +106,15 @@ play.onclick=async()=>{
     film.removeAttribute('src');
   }finally{play.disabled=false}
 };
-if('IntersectionObserver' in window){
-  const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
-    if(target===film){if(!isIntersecting)film.pause();return}
-    if(isIntersecting){
-      if(!matchMedia('(prefers-reduced-motion: reduce)').matches)target.animate([{opacity:0.25,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:750,easing:'ease-out'});
-      observer.unobserve(target)
-    }
-  }));
-  document.querySelectorAll('video,.letter,.forest,.section-head,.collection-grid,.journal>div').forEach(el=>observer.observe(el));
-}
 
+}
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
+ if(target===film){if(!isIntersecting)film.pause();return}
+ if(isIntersecting){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)target.animate([{opacity:.18,translate:'0 18px'},{opacity:1,translate:'0 0'}],{duration:1000,easing:'ease-out'});observer.unobserve(target)}
+ }));
+ document.querySelectorAll('video,.spread,.folio,.linkline,.prose').forEach(el=>observer.observe(el));
+}
 function drawIncense(){
   const canvas=$('incense'),ctx=canvas.getContext('2d');
   if(!ctx)return;
@@ -226,7 +131,7 @@ function drawIncense(){
     dx=(e.clientX-r.left)/w-.5;dy=(e.clientY-r.top)/h-.5;
   });
   $('hero').addEventListener('pointerleave',()=>{dx=dy=0});
-  new MutationObserver(()=>burst=performance.now()).observe($('heroTitle'),{childList:true});
+  
   function frame(now){
     raf=0;
     if(!active||reduced.matches||document.hidden)return;
@@ -262,4 +167,96 @@ function drawIncense(){
   new IntersectionObserver(([entry])=>{active=entry.isIntersecting;resume()}).observe(canvas);
   document.addEventListener('visibilitychange',resume);reduced.addEventListener('change',resume);resume();
 }
-drawIncense();
+
+if($('incense'))drawIncense();
+
+async function transformWood(){
+ const surface=$('matter'),g=surface.getContext('2d'),images=[$('timber'),$('strand')];
+ await Promise.all(images.map(i=>i.decode()));
+ const grid=document.createElement('canvas');grid.width=540;grid.height=360;
+ const gc=grid.getContext('2d',{willReadFrequently:true});
+ function isolate(image){
+   const sprite=document.createElement('canvas');sprite.width=540;sprite.height=360;
+   const ctx=sprite.getContext('2d');ctx.drawImage(image,0,0);
+   const pixels=ctx.getImageData(0,0,540,360);
+   for(let i=3;i<pixels.data.length;i+=4)pixels.data[i]=(pixels.data[i]-181)*5.6;
+   ctx.putImageData(pixels,0,0);
+   return sprite;
+ }
+ images[0]=isolate(images[0]);images[1]=isolate(images[1]);
+ const count=innerWidth<700?6000:12400;
+ function sample(image){
+   gc.clearRect(0,0,540,360);gc.drawImage(image,0,0);
+   const data=gc.getImageData(0,0,540,360).data, points=[];
+   for(let n=0;n<data.length;n+=4)if(data[n+3]>160){
+     const x=n/4%540-270,y=Math.floor(n/2160)-180;
+     points.push({x,y,l:data[n],angle:Math.atan2(y,x)});
+   }
+   points.sort((a,b)=>a.angle-b.angle);
+   return Array.from({length:count},(_,i)=>points[Math.floor(points.length*i/count)]);
+ }
+ const a=sample(images[0]);function prepare(image){const b=sample(image);
+ const groups=Array.from({length:12},()=>[]);
+ for(let i=0;i<count;i++){
+   const p=a[i],q=b[i],r=Math.random(),angle=p.angle+.65+Math.random()*1.8;
+   groups[Math.min(11,Math.floor((p.l+q.l)/42))].push({p,q,dx:Math.cos(angle)*r*155,dy:Math.sin(angle)*r*126,size:1.25+Math.random()*2.25,delay:Math.random()*.16});
+ }
+ return groups;
+ }
+ let groups=prepare(images[1]);
+ const original=images[1],cache=[{image:original,groups}];
+ let ticket=0;
+ document.querySelectorAll('[data-form]').forEach(button=>button.onclick=async()=>{
+   const index=Number(button.dataset.form),id=++ticket;
+   set(0);
+   const start=performance.now();
+   if(!cache[index]){
+     const image=new Image();
+     image.src='assets/form-'+index+'.svg';
+     await image.decode();
+     const sprite=isolate(image);cache[index]={image:sprite,groups:prepare(sprite)};
+   }
+   if(!reduced.matches)await new Promise(done=>setTimeout(done,Math.max(0,680-performance.now()+start)));
+   if(ticket!==id)return;
+   document.querySelectorAll('[data-form]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+   const label=button.textContent;
+   $('destination').href=routes[index]+'.html';
+   $('destination').textContent='View '+label.toLowerCase()+' ↗';
+   $('formLabel').textContent=label;
+   surface.setAttribute('aria-label','Transform agarwood into '+label.toLowerCase());
+   images[1]=cache[index].image;groups=cache[index].groups;
+   set(1);
+ });
+ const colors=['#623b28','#78432a','#925436','#aa683b','#bc7742','#cb8b50','#de9e56','#eab673','#f3c284','#ffce89','#ffdfa4','#fff1cb'];
+ let current=0,target=0,request=0,last=0;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const clamp=v=>Math.max(0,Math.min(1,v));
+ function paint(now){
+   request=0;
+   const step=Math.min(36,now-last||16);last=now;
+   current+=(target-current)*(reduced.matches?1:1-Math.exp(-step/195));
+   if(Math.abs(current-target)<.001)current=target;
+   const t=current,fade=clamp(Math.min(t,1-t)*5);
+   g.clearRect(0,0,960,640);g.save();g.translate(480,320);g.scale(1.25,1.25);
+   if(fade<1){g.globalAlpha=1-fade;g.drawImage(images[t<.5?0:1],-270,-180,540,360)}
+   if(fade>0){
+     g.globalAlpha=fade*.9;
+     groups.forEach((group,index)=>{
+       g.fillStyle=colors[index];
+       for(const {p,q,dx,dy,size,delay} of group){
+         const u=clamp((t-delay)/.84),v=u*u*(3-2*u),wave=4*v*(1-v);
+         const x=p.x+(q.x-p.x)*v+dx*wave,y=p.y+(q.y-p.y)*v+dy*wave;
+         g.fillRect(x,y,size*(1.35-wave*.55),size);
+       }
+     });
+   }
+   g.restore();
+   if(target!==current)request=requestAnimationFrame(paint)
+ }
+ function set(v){target=clamp(v);surface.setAttribute('aria-valuenow',Math.round(target*100));if(!request)request=requestAnimationFrame(paint)}
+ function move(e){const r=surface.getBoundingClientRect();set(((e.clientX-r.left)/r.width-.19)/.62)}
+ surface.onpointermove=move;surface.onpointerdown=e=>{surface.setPointerCapture(e.pointerId);move(e)};
+ surface.onkeydown=e=>{const values={ArrowLeft:target-.08,ArrowRight:target+.08,Home:0,End:1};if(e.key in values){e.preventDefault();set(values[e.key])}};
+ paint(performance.now());
+}
+if($('matter'))transformWood();
