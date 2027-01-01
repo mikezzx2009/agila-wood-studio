@@ -6,21 +6,21 @@
   <meta name="theme-color" content="#201b16">
   <meta name="description" content="Explore agarwood bracelets, incense materials and everyday rituals.">
   <title>Agila Wood Studio | Agarwood Bracelets, Incense &amp; Oils</title>
-  <link rel="stylesheet" href="style.css?v=studio-3">
+  <link rel="stylesheet" href="style.css?v=atelier-4">
   <link rel="canonical" href="https://agilawoodstudio.com/">
   <link rel="preload" as="image" href="assets/hero.jpg">
   <meta property="og:image" content="https://agilawoodstudio.com/assets/hero.jpg">
   <meta property="og:title" content="Agila Wood Studio · The Agarwood Collection">
 </head>
 <body>
-  <div class="announcement"><button id="prevNotice" aria-label="Previous notice">‹</button><span id="notice">AGILA WOOD STUDIO　Discover the Natural Beauty of Agarwood</span><button id="nextNotice" aria-label="Next notice">›</button></div>
+
   <div class="stage" id="home">
     <header class="header">
-      <a class="brand" href="#home" aria-label="Agila Wood Studio Home"><span class="brand-mark"><svg width="34" height="40" viewBox="0 0 36 44" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M18 2Q-11 38 18 42Q47 38 18 2Z M18 10Q-1 36 18 38Q37 36 18 10Z M18 18Q8 34 18 34Q28 34 18 18Z"/></svg></span><span>Agila Wood Studio<small>AGARWOOD STUDIO</small></span></a>
+      <a class="brand" href="#home" aria-label="Agila Wood Studio Home"><span class="brand-mark"><svg width="34" height="40" viewBox="0 0 36 44" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M18 2Q-11 38 18 42Q47 38 18 2Z M18 10Q-1 36 18 38Q37 36 18 10Z M18 18Q8 34 18 34Q28 34 18 18Z"/></svg></span><span>Agila Wood Studio<small>WOOD &amp; FRAGRANCE</small></span></a>
       <nav id="nav" aria-label="Main navigation">
-        <a href="#new">New In</a><a href="#shop" data-filter="Accessories">Daily Incense</a>
-        <div class="nav-group"><a href="#shop" data-filter="all">Shop Agarwood <span class="desktop-chevron">⌄</span></a><button class="submenu-toggle" aria-label="Toggle shop categories" aria-expanded="false" aria-controls="shopDropdown">⌄</button><div class="dropdown" id="shopDropdown"><a href="#shop" data-filter="all">All Products</a><a href="#shop" data-filter="Bracelets">Agarwood Bracelets</a><a href="#shop" data-filter="Incense Wood">Agarwood Materials</a><a href="#shop" data-filter="Accessories">Incense &amp; Accessories</a></div></div>
-        <a href="#collections">Collections</a><a href="#journal">Agarwood Journal</a><a href="#about">Our Story</a><a href="#saved">Saved</a>
+        <a href="#about">Our Studio</a><a href="#film">Film</a><a href="#journal">Field Notes</a>
+        <div class="nav-group"><a href="#shop" data-filter="all">Collection <span class="desktop-chevron">⌄</span></a><button class="submenu-toggle" aria-label="Toggle shop categories" aria-expanded="false" aria-controls="shopDropdown">⌄</button><div class="dropdown" id="shopDropdown"><a href="#shop" data-filter="all">All Products</a><a href="#shop" data-filter="Bracelets">Agarwood Bracelets</a><a href="#shop" data-filter="Incense Wood">Agarwood Materials</a><a href="#shop" data-filter="Accessories">Incense &amp; Accessories</a></div></div>
+        <a href="#guide">Care Guide</a><a href="#saved">Saved</a>
       </nav>
       <div class="tools">
         <button id="searchOpen" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button>
@@ -29,45 +29,57 @@
       </div>
     </header>
     <div class="hero" id="hero">
-      <div class="hero-shade"></div>
-      <div class="hero-copy"><p id="eyebrow">AGILA WOOD STUDIO</p><h1 id="heroTitle">The scent of<br><em>agarwood</em></h1><p id="heroSub">From a strand of beads to a curl of incense, explore the many forms of one fragrant wood.</p><a class="hero-link" id="heroLink" href="#collections">Explore Collection <span>→</span></a></div>
-      <div class="dots" id="dots" aria-label="Carousel slides"></div>
+      <div class="scene"></div><div class="hero-shade"></div>
+      <canvas id="incense" aria-hidden="true"></canvas><div class="hero-copy"><p id="eyebrow">AGILA WOOD STUDIO</p><h1 id="heroTitle">The scent of<br><em>agarwood</em></h1><p id="heroSub">From a strand of beads to a curl of incense, explore the many forms of one fragrant wood.</p><a class="hero-link" id="heroLink" href="#about">Our Story <span>↓</span></a><a class="browse" href="#shop" data-filter="all">Browse Pieces ↗</a></div>
+      <a class="watch" href="#film"><span>▷</span> Watch the film &nbsp; · &nbsp; 00:20</a><div class="dots" id="dots" aria-label="Carousel slides"></div>
     </div>
   </div>
   <div class="colorline"></div>
   <main>
-    <section class="quick wrap" aria-label="Quick links">
-      <a href="#new"><i>✧</i><span>New Arrivals<small>Studio picks</small></span></a>
-      <a href="#collections"><i>♧</i><span>Collections<small>Browse by form</small></span></a>
-      <a href="#shop" data-filter="Bracelets"><i>◌</i><span>Agarwood Bracelets<small>Wood Beads</small></span></a>
-      <a href="#about"><i>◇</i><span>Our Story<small>About the Studio</small></span></a>
+    <section id="about" class="studio wrap">
+      <div class="forest" role="img" aria-label="Mist between wooded mountain ridges"><span>01 &nbsp; / &nbsp; THE LANDSCAPE</span></div>
+      <div class="letter"><small>OUR STUDIO &nbsp; / &nbsp; AGILA</small>
+      <h2>It starts with<br><em>a sliver of wood.</em></h2>
+      <p>Hold a chip of agarwood up to a window. Along one edge, the wood is pale and thin. Turn it just a little and a dark seam runs through it like a river on a map.</p>
+      <p>That small change of perspective is the idea behind Agila Wood Studio. We bring together incense wood, objects to wear and pieces for the home, all drawn from a fascination with the way agarwood carries scent in its grain.</p>
+      <p>We like to show the rough chip beside the finished bead. One lets you see where the lines begin. The other lets you follow them all the way around.</p>
+      <a href="#journal">Read our field notes ↓</a></div>
     </section>
-    <section class="section wrap" id="collections">
-      <div class="section-head"><span>THE COLLECTIONS</span><h2>Agarwood Collections</h2><p>Explore the many expressions of agarwood.</p></div>
+    <section id="film">
+  <div><small>STUDIO FILM &nbsp; / &nbsp; 00:20</small><h2>A river in the grain</h2>
+  <p>Follow a line from the hills to the edge of a wood chip, around a bead and into the air.</p>
+  <a href="#collections">Explore the collection ↓</a></div>
+  <figure><video playsinline muted preload="none" poster="assets/hero.jpg" aria-label="A river in the grain, a silent film of forested hills, agarwood chips, beads and incense"></video>
+  <button id="playFilm">▷ &nbsp; Play film</button><figcaption role="status"></figcaption></figure>
+</section>
+<section class="section wrap" id="collections">
+      <div class="section-head"><span>THE STUDIO APPROACH</span><h2>Wear it, study it, scent a room</h2><p>Three ways to get to know the wood.</p></div>
       <div class="collection-grid">
         <a href="#shop" data-filter="Bracelets"><img loading="lazy" src="assets/product-1.jpg" alt="Agarwood Bracelets"><div><small>01 / WOOD BEADS</small><h3>Agarwood Bracelets</h3><span>Explore Collection →</span></div></a>
         <a href="#shop" data-filter="Incense Wood"><img loading="lazy" src="assets/product-2.jpg" alt="Agarwood Materials"><div><small>02 / INCENSE WOOD</small><h3>Agarwood Materials</h3><span>Explore Collection →</span></div></a>
         <a href="#shop" data-filter="Accessories"><img loading="lazy" src="assets/product-3.jpg" alt="Incense and accessories"><div><small>03 / INCENSE</small><h3>Daily Incense</h3><span>Explore Collection →</span></div></a>
       </div>
     </section>
-    <section class="section wrap" id="new">
-      <div class="section-head"><span>STUDIO PICKS</span><h2>New Arrivals</h2></div>
-      <div id="newGrid" class="product-grid"></div>
+    <section id="journal" class="journal">
+      <img id="plate" loading="lazy" src="assets/product-1.jpg" alt="Agarwood beads">
+      <div><small>AGILA FIELD NOTES &nbsp; / &nbsp; VOL. 01</small>
+      <h2>A day with <em>agarwood</em></h2>
+      <div class="times"><button aria-pressed="true">Morning</button><button aria-pressed="false">Afternoon</button><button aria-pressed="false">Evening</button></div>
+      <article aria-live="polite"><h3 id="chapter">The first turn</h3><p id="passage">Before the first cup of tea, roll one bead between finger and thumb. Find the line that breaks away from the others. Tomorrow, see if you can find that same bead by touch.</p><button id="encounter" data-product="0">View the bracelet ↗</button></article></div>
     </section>
-    <section class="story" id="journal"><div><small>AGILA JOURNAL</small><h2>Discover the Scent of Agarwood</h2><p>Agarwood owes its distinctive aroma to resin formed within the wood. Each piece has its own grain, scent and shape.</p><details><summary>How to look at agarwood</summary><p>Turn a piece in side light. Follow the dark lines through the lighter wood, then look at the cut end. On a bead, the same lines curve out of sight and reappear as you turn it. Compare them with the exposed edges of a chip.</p></details><a href="#about">Meet the Studio →</a></div></section>
     <section class="section wrap" id="shop">
-      <div class="section-head"><span>THE EDIT</span><h2>The Agarwood Edit</h2></div>
-      <div class="filters" id="filters"></div><div id="shopGrid" class="product-grid"></div>
+      <div class="section-head"><span>OBJECT INDEX</span><h2>The Collection</h2></div>
+      <div class="filters" id="filters"></div><div id="shopGrid" aria-live="polite" class="product-grid"></div>
     </section>
-    <section class="section wrap" id="about"><div class="section-head"><span>OUR STORY</span><h2>About Agila Wood Studio</h2><p>Inspired by agarwood, we explore the connections between wood, fragrance and craftsmanship. Here we share our pieces and everyday incense rituals.</p></div></section>
+
   <section id="saved" class="section wrap"><div class="section-head"><span>YOUR SELECTION</span><h2>Saved Pieces</h2></div><div id="savedList"></div></section>
     <section class="section wrap guide" id="guide"><div class="section-head"><span>STUDIO GUIDE</span><h2>Choosing &amp; Caring for Agarwood</h2></div>
     <details open><summary>Which piece should I start with?</summary><p>For a piece to wear, compare the bracelet and pendant. If the texture of the wood draws you in, look at the edges of the chips and the contours of the display piece. For a scent without a flame, explore the fragrance oil.</p></details>
     <details><summary>How do I care for the wood?</summary><p>Wipe beads and carvings with a soft, dry cloth. Keep them away from water, perfume and direct sunlight. Store each piece separately to protect its surface.</p></details>
-    <details><summary>Can I place an order?</summary><p>This collection is a preview. Prices are examples in Chinese yuan. You can save pieces on this device and download an inquiry from your bag. No order is placed or sent.</p></details>
+    <details><summary>How do I keep a selection?</summary><p>Choose Save to bookmark a piece, or Add to Bag to keep a list with quantities. Both lists live in this browser on this device.</p></details>
     </section></main>
-  <footer><div class="wrap"><a class="brand" href="#home">Agila Wood Studio</a><a href="#guide">Studio Guide</a><a href="#saved">Saved Pieces</a><a href="#shop" data-filter="all">Shop All</a><a href="#home">Back to Top ↑</a><small>© 2027 Agila Wood Studio</small></div></footer>
+  <footer><div class="signoff">Agila <em>Wood Studio</em></div><div class="wrap"><a class="brand" href="#home">Agila Wood Studio</a><a href="#guide">Studio Guide</a><a href="#saved">Saved Pieces</a><a href="#shop" data-filter="all">All Pieces</a><a href="#home">Back to Top ↑</a><small>© 2027 Agila Wood Studio</small></div></footer>
   <dialog aria-labelledby="panelTitle" id="panel"><div class="panel-head"><h2 id="panelTitle"></h2><button id="panelClose" aria-label="Close">×</button></div><div id="panelBody"></div></dialog>
-  <script src="app.js?v=studio-3"></script>
+  <script src="app.js?v=atelier-4"></script>
 </body>
 </html>
