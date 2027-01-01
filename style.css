@@ -222,3 +222,15 @@ body:has(dialog[open]){overflow:hidden}
 .story{background-image:linear-gradient(#eee3d4ef,#eee3d4df),url('assets/product-6.jpg')}
 .panel-row{gap:4px;font-size:14px}
 }
+
+.guide{max-width:800px}
+.guide details{border-top:1px solid #dacdbb;padding-top:20px}
+.guide p,#panelBody p{line-height:1.65;color:#635342}
+#savedList:has(>p){text-align:center}
+#savedList a{border-bottom:1px solid}
+#savedList:not(:has(>p)){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(44%,210px),1fr));gap:15px}
+#savedList article{max-width:340px}
+#panelBody .secondary{background:transparent;border:1px solid #957855;color:#523d2c;min-height:44px;padding:10px 14px;margin:6px 5px 6px 0}
+#panelBody .action{margin-right:6px}
+#panelBody>img{object-fit:contain;background:#eee8dd;max-height:38vh}
+@media(min-width:1101px) and (max-width:1240px){nav{gap:12px;font-size:13px}}
