@@ -177,3 +177,48 @@ dialog::backdrop{background:#16110db0}
   .quick{width:94%;gap:8px}
   .quick a{padding:10px;gap:8px}
 }
+
+:root{--paper:#faf7f0;--muted:#64594d}
+.header{background:linear-gradient(#100d09a8,transparent)}
+nav{font-weight:400;font-size:14px}
+.hero-shade{background:linear-gradient(90deg,#15120dd9,transparent 83%),linear-gradient(0deg,#16100944,transparent 50%)}
+.hero h1{letter-spacing:-.045em;line-height:1;font-size:clamp(58px,6.6vw,110px)}
+.hero em{color:#f4d9ac;font-weight:400}
+#heroSub{max-width:39ch;font-size:17px;line-height:1.6;margin-bottom:28px}
+.hero-link{background:#f8efdc;color:#312416;text-shadow:none;border:none;padding:16px 24px;gap:36px}
+.colorline{height:2px;background:#c8a772}
+.quick.wrap{gap:0;border-bottom:1px solid #dcd1bf}
+.quick.wrap a{border:0;border-radius:0;background:none;color:var(--ink);justify-content:center}
+.quick.wrap a+a{border-left:1px solid #ded3c2}
+.quick i{color:#916e42}
+.quick span{font:clamp(16px,1.55vw,24px) Georgia,serif}
+.quick small{color:#645344;font:12px Arial,sans-serif}
+.quick a:hover{color:#85552e}
+.section-head h2,.story h2{letter-spacing:-.035em}
+#newGrid,#shopGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 20px}
+.product h3{font-size:clamp(18px,1.65vw,26px)}
+.product .image{aspect-ratio:1}
+.story{min-height:420px}
+details{margin:20px 0 30px}
+summary{cursor:pointer;font:20px Georgia,serif}
+#panelBody .panel-row img{width:54px;height:60px}
+.panel-row div{flex:1}
+.panel-row button{min-width:36px;min-height:44px}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:760px){
+.hero{background-position:60% center;min-height:490px}
+.hero-shade{background:linear-gradient(0deg,#130f09e6,transparent 95%)}
+.hero-copy{top:auto;bottom:70px;transform:none}
+.hero h1{font-size:clamp(42px,12vw,66px)}
+#heroSub{font-size:15px;margin-bottom:18px}
+.quick.wrap a{justify-content:flex-start;padding:10px 6px}
+.quick.wrap a:nth-child(3){border:0}
+.quick.wrap a:nth-child(even){padding-left:14px}
+.quick span{font-size:15px}
+#shopGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+#newGrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:12px}
+#newGrid article{flex:0 0 76%;scroll-snap-align:start}
+.story div{max-width:100%}
+.story{background-image:linear-gradient(#eee3d4ef,#eee3d4df),url('assets/product-6.jpg')}
+.panel-row{gap:4px;font-size:14px}
+}
