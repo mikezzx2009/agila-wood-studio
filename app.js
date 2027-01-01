@@ -7,11 +7,11 @@ const products = [
   {name:'Raw Agarwood Display Piece', category:'Incense Wood', image:6, price:980, description:'An irregular raw piece showcasing naturally formed textures.'}
 ];
 const slides = [
-  {title:'Fragrance of the Forest<br>Time to Pause', sub:'Discover the beauty of agarwood, from natural grain to daily rituals.', label:'AGILA WOOD STUDIO', image:'hero.jpg', target:'#collections'},
-  {title:'Wooden Beads<br>Fragrance to Wear', sub:'Explore the grain and warm texture of agarwood beads.', label:'WOOD BEADS', image:'product-1.jpg', target:'#shop', filter:'Bracelets'},
-  {title:'A Wisp of Incense<br>Everyday Rituals', sub:'Discover your own ritual through incense and its accessories.', label:'DAILY INCENSE', image:'product-3.jpg', target:'#shop', filter:'Accessories'},
-  {title:'Explore the Grain<br>Discover Agarwood', sub:'Explore the distinctive forms of raw agarwood.', label:'AGARWOOD MATERIALS', image:'product-6.jpg', target:'#shop', filter:'Incense Wood'},
-  {title:'Fragrance in Wood<br>Art in Craft', sub:'Explore carved agarwood and wearable pieces.', label:'CRAFTED IN WOOD', image:'product-4.jpg', target:'#shop', filter:'Pendants'}
+  {title:'The scent of<br><em>agarwood</em>', sub:'From a strand of beads to a curl of incense, explore the many forms of one fragrant wood.', label:'AGILA WOOD STUDIO', image:'hero.jpg', target:'#collections'},
+  {title:'Grain by <em>grain</em>', sub:'Explore the grain and warm texture of agarwood beads.', label:'WOOD BEADS', image:'product-1.jpg', target:'#shop', filter:'Bracelets'},
+  {title:'A daily <em>ritual</em>', sub:'Discover your own ritual through incense and its accessories.', label:'DAILY INCENSE', image:'product-3.jpg', target:'#shop', filter:'Accessories'},
+  {title:'Raw <em>agarwood</em>', sub:'Explore the distinctive forms of raw agarwood.', label:'AGARWOOD MATERIALS', image:'product-6.jpg', target:'#shop', filter:'Incense Wood'},
+  {title:'Carved in <em>wood</em>', sub:'Explore carved agarwood and wearable pieces.', label:'CRAFTED IN WOOD', image:'product-4.jpg', target:'#shop', filter:'Pendants'}
 ];
 const $ = id => document.getElementById(id);
 let slide = 0, filter = 'all', bag = [];
@@ -55,29 +55,34 @@ function renderShop(){
   $('shopGrid').innerHTML=products.map((p,i)=>filter==='all'||p.category===filter?card(i):'').join('');
   $('filters').innerHTML=['all','Bracelets','Incense Wood','Accessories','Pendants','Fragrance Oil'].map(f=>'<button data-filter="'+f+'" class="'+(f===filter?'active':'')+'">'+(f==='all'?'All':f)+'</button>').join('');
 }
-$('newGrid').innerHTML=products.map((_,i)=>card(i)).join('');
+$('newGrid').innerHTML=[4,3,5].map(card).join('');
 renderShop();
 function openPanel(title,html){
   $('panelTitle').textContent=title;
   $('panelBody').innerHTML=html;
+  $('panel').scrollTop=0;
   if (!$('panel').open) $('panel').showModal();
 }
-function updateBag(){localStorage.setItem('agila-bag',JSON.stringify(bag));$('bagCount').textContent=bag.length;}
+function updateBag(){try{localStorage.setItem('agila-bag',JSON.stringify(bag));}catch{}$('bagCount').textContent=bag.length;}
 function showBag(){
-  openPanel('Shopping Bag',bag.length?bag.map((i,n)=>'<div class="panel-row"><span>'+products[i].name+' · ¥'+products[i].price+'</span><button data-remove="'+n+'">Remove</button></div>').join('')+'<p>Display total ¥'+bag.reduce((a,i)=>a+products[i].price,0)+'</p><p>This is a demonstration. Payments are not yet available.</p>':'<p>Your shopping bag is empty.</p><button class="action" id="continueShop">Continue Shopping</button>');
+  const rows=[...new Set(bag)].map(i=>{
+    const item=products[i], count=bag.filter(id=>id===i).length;
+    return `<div class="panel-row"><img src="assets/product-${item.image}.jpg" alt=""><div>${item.name}<br>¥${item.price*count}</div><button aria-label="Decrease ${item.name}" data-remove="${bag.indexOf(i)}">−</button>${count}<button aria-label="Increase ${item.name}" data-add="${i}">+</button></div>`;
+  });
+  openPanel('Shopping Bag',(bag.length?rows.join('')+'<p>Subtotal · ¥'+bag.reduce((a,i)=>a+products[i].price,0)+'</p><p>Sample prices in CNY. Checkout is not available yet.</p>':'<p>Your shopping bag is empty.</p>')+'<button class="action" id="continueShop">Continue Shopping</button>');
 }
 updateBag();
 $('bagOpen').onclick=showBag;
 $('searchOpen').onclick=()=>{
   openPanel('Search Agarwood','<input id="searchInput" placeholder="Search bracelets, incense and more" aria-label="Search keywords"><div id="searchResults"></div>');
   $('searchInput').oninput=e=>{
-    const q=e.target.value.trim();
-    $('searchResults').innerHTML=q?products.map((p,i)=>(p.name+p.category).includes(q)?'<div class="panel-row"><button data-product="'+i+'">'+p.name+' →</button></div>':'').join('')||'<p>No matching products found.</p>':'';
+    const q=e.target.value.trim().toLowerCase();
+    $('searchResults').innerHTML=q?products.map((p,i)=>q.split(/\s+/).every(word=>[p.name,p.category,p.description].join(' ').toLowerCase().includes(word))?'<div class="panel-row"><button data-product="'+i+'">'+p.name+' →</button></div>':'').join('')||'<p>No matching products found.</p>':'';
   };
   $('searchInput').focus();
 };
 $('panelClose').onclick=()=>$('panel').close();
-$('panel').addEventListener('click',e=>{if(e.target===$('panel'))$('panel').close();});
+$('panel').addEventListener('click',e=>{if(e.target===$('panel') && !document.elementFromPoint(e.clientX,e.clientY)?.closest('#panelBody,.panel-head') && (e.clientX<e.target.getBoundingClientRect().left || e.clientX>e.target.getBoundingClientRect().right || e.clientY<e.target.getBoundingClientRect().top || e.clientY>e.target.getBoundingClientRect().bottom))$('panel').close();});
 function setMenu(open){
   $('nav').classList.toggle('open',open);
   $('menuOpen').setAttribute('aria-expanded',String(open));
@@ -113,3 +118,12 @@ document.addEventListener('click',e=>{
   if(f){filter=f.dataset.filter;renderShop();}
   if(e.target.closest('nav a'))setMenu(false);
 });
+
+let origin;
+$('hero').addEventListener('touchstart',e=>{origin=e.touches[0];stopSlides()},{passive:true});
+$('hero').addEventListener('touchend',e=>{
+  if(!origin)return;
+  const end=e.changedTouches[0],dx=end.clientX-origin.clientX;
+  if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(end.clientY-origin.clientY)*1.5)showSlide(slide-Math.sign(dx));
+  origin=null;startSlides();
+},{passive:true});
