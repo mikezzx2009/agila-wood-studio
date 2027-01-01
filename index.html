@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#201b16">
   <meta name="description" content="Explore agarwood bracelets, incense materials and everyday rituals.">
   <title>Agila Wood Studio | Agarwood Bracelets, Incense &amp; Oils</title>
-  <link rel="stylesheet" href="style.css?v=studio-2">
+  <link rel="stylesheet" href="style.css?v=studio-3">
   <link rel="canonical" href="https://agilawoodstudio.com/">
   <link rel="preload" as="image" href="assets/hero.jpg">
   <meta property="og:image" content="https://agilawoodstudio.com/assets/hero.jpg">
@@ -20,7 +20,7 @@
       <nav id="nav" aria-label="Main navigation">
         <a href="#new">New In</a><a href="#shop" data-filter="Accessories">Daily Incense</a>
         <div class="nav-group"><a href="#shop" data-filter="all">Shop Agarwood <span class="desktop-chevron">⌄</span></a><button class="submenu-toggle" aria-label="Toggle shop categories" aria-expanded="false" aria-controls="shopDropdown">⌄</button><div class="dropdown" id="shopDropdown"><a href="#shop" data-filter="all">All Products</a><a href="#shop" data-filter="Bracelets">Agarwood Bracelets</a><a href="#shop" data-filter="Incense Wood">Agarwood Materials</a><a href="#shop" data-filter="Accessories">Incense &amp; Accessories</a></div></div>
-        <a href="#collections">Collections</a><a href="#journal">Agarwood Journal</a><a href="#about">Our Story</a>
+        <a href="#collections">Collections</a><a href="#journal">Agarwood Journal</a><a href="#about">Our Story</a><a href="#saved">Saved</a>
       </nav>
       <div class="tools">
         <button id="searchOpen" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button>
@@ -60,9 +60,14 @@
       <div class="filters" id="filters"></div><div id="shopGrid" class="product-grid"></div>
     </section>
     <section class="section wrap" id="about"><div class="section-head"><span>OUR STORY</span><h2>About Agila Wood Studio</h2><p>Inspired by agarwood, we explore the connections between wood, fragrance and craftsmanship. Here we share our pieces and everyday incense rituals.</p></div></section>
-  </main>
-  <footer><div class="wrap"><a class="brand" href="#home">Agila Wood Studio</a><p>Agarwood Studio · agilawoodstudio.com</p><a href="#home">Back to Top ↑</a><small>© 2027 Agila Wood Studio</small></div></footer>
-  <dialog id="panel"><div class="panel-head"><h2 id="panelTitle"></h2><button id="panelClose" aria-label="Close">×</button></div><div id="panelBody"></div></dialog>
-  <script src="app.js?v=studio-2"></script>
+  <section id="saved" class="section wrap"><div class="section-head"><span>YOUR SELECTION</span><h2>Saved Pieces</h2></div><div id="savedList"></div></section>
+    <section class="section wrap guide" id="guide"><div class="section-head"><span>STUDIO GUIDE</span><h2>Choosing &amp; Caring for Agarwood</h2></div>
+    <details open><summary>Which piece should I start with?</summary><p>For a piece to wear, compare the bracelet and pendant. If the texture of the wood draws you in, look at the edges of the chips and the contours of the display piece. For a scent without a flame, explore the fragrance oil.</p></details>
+    <details><summary>How do I care for the wood?</summary><p>Wipe beads and carvings with a soft, dry cloth. Keep them away from water, perfume and direct sunlight. Store each piece separately to protect its surface.</p></details>
+    <details><summary>Can I place an order?</summary><p>This collection is a preview. Prices are examples in Chinese yuan. You can save pieces on this device and download an inquiry from your bag. No order is placed or sent.</p></details>
+    </section></main>
+  <footer><div class="wrap"><a class="brand" href="#home">Agila Wood Studio</a><a href="#guide">Studio Guide</a><a href="#saved">Saved Pieces</a><a href="#shop" data-filter="all">Shop All</a><a href="#home">Back to Top ↑</a><small>© 2027 Agila Wood Studio</small></div></footer>
+  <dialog aria-labelledby="panelTitle" id="panel"><div class="panel-head"><h2 id="panelTitle"></h2><button id="panelClose" aria-label="Close">×</button></div><div id="panelBody"></div></dialog>
+  <script src="app.js?v=studio-3"></script>
 </body>
 </html>
