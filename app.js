@@ -78,8 +78,30 @@ $('searchOpen').onclick=()=>{
 };
 $('panelClose').onclick=()=>$('panel').close();
 $('panel').addEventListener('click',e=>{if(e.target===$('panel'))$('panel').close();});
-$('menuOpen').onclick=()=>{const open=$('nav').classList.toggle('open');$('menuOpen').setAttribute('aria-expanded',open);};
+function setMenu(open){
+  $('nav').classList.toggle('open',open);
+  $('menuOpen').setAttribute('aria-expanded',String(open));
+  $('menuOpen').setAttribute('aria-label',open?'Close menu':'Open menu');
+  $('menuOpen').textContent=open?'×':'☰';
+  if(!open){
+    document.querySelector('.submenu-toggle').setAttribute('aria-expanded','false');
+    $('shopDropdown').classList.remove('expanded');
+  }
+}
+$('menuOpen').onclick=()=>setMenu(!$('nav').classList.contains('open'));
+document.querySelector('.submenu-toggle').onclick=e=>{
+  const open=$('shopDropdown').classList.toggle('expanded');
+  e.currentTarget.setAttribute('aria-expanded',String(open));
+};
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && $('nav').classList.contains('open')){
+    setMenu(false);
+    $('menuOpen').focus();
+  }
+});
+matchMedia('(min-width: 1101px)').addEventListener('change',e=>{if(e.matches)setMenu(false);});
 document.addEventListener('click',e=>{
+  if(!e.target.closest('nav') && !e.target.closest('#menuOpen') && $('nav').classList.contains('open'))setMenu(false);
   const p=e.target.closest('[data-product]');
   if(p){const i=Number(p.dataset.product), item=products[i];openPanel(item.name,'<img src="assets/product-'+item.image+'.jpg" alt="'+item.name+'"><p>'+item.description+'</p><p>¥'+item.price+' · Sample price</p><button class="action" data-add="'+i+'">Add to Bag</button>');return;}
   const add=e.target.closest('[data-add]');
@@ -89,5 +111,5 @@ document.addEventListener('click',e=>{
   if(e.target.id==='continueShop'){$('panel').close();location.hash='shop';return;}
   const f=e.target.closest('[data-filter]');
   if(f){filter=f.dataset.filter;renderShop();}
-  if(e.target.closest('nav a')){$('nav').classList.remove('open');$('menuOpen').setAttribute('aria-expanded','false');}
+  if(e.target.closest('nav a'))setMenu(false);
 });
