@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#201b16">
   <meta name="description" content="Agila Wood Studio Explore agarwood bracelets, incense materials and everyday rituals.">
   <title>Agila Wood Studio | Agarwood Studio</title>
-  <link rel="stylesheet" href="style.css?v=en-1">
+  <link rel="stylesheet" href="style.css?v=responsive-1">
 </head>
 <body>
   <div class="announcement"><button id="prevNotice" aria-label="Previous notice">‹</button><span id="notice">AGILA WOOD STUDIO　Discover the Natural Beauty of Agarwood</span><button id="nextNotice" aria-label="Next notice">›</button></div>
@@ -15,13 +15,13 @@
       <a class="brand" href="#home" aria-label="Agila Wood Studio Home"><span class="brand-mark">♨</span><span>Agila Wood Studio<small>AGARWOOD STUDIO</small></span></a>
       <nav id="nav" aria-label="Main navigation">
         <a href="#new">New In</a><a href="#collections">Daily Incense</a>
-        <div class="nav-group"><a href="#shop">Shop Agarwood ⌄</a><div class="dropdown"><a href="#shop" data-filter="all">All Products</a><a href="#shop" data-filter="Bracelets">Agarwood Bracelets</a><a href="#shop" data-filter="Incense Wood">Agarwood Materials</a><a href="#shop" data-filter="Accessories">Incense &amp; Accessories</a></div></div>
+        <div class="nav-group"><a href="#shop">Shop Agarwood <span class="desktop-chevron">⌄</span></a><button class="submenu-toggle" aria-label="Toggle shop categories" aria-expanded="false" aria-controls="shopDropdown">⌄</button><div class="dropdown" id="shopDropdown"><a href="#shop" data-filter="all">All Products</a><a href="#shop" data-filter="Bracelets">Agarwood Bracelets</a><a href="#shop" data-filter="Incense Wood">Agarwood Materials</a><a href="#shop" data-filter="Accessories">Incense &amp; Accessories</a></div></div>
         <a href="#collections">Collections</a><a href="#journal">Agarwood Journal</a><a href="#about">Our Story</a>
       </nav>
       <div class="tools">
         <button id="searchOpen" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg></button>
         <button id="bagOpen" aria-label="Shopping Bag"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1 13H5zM8 9V6a4 4 0 0 1 8 0v3"/></svg><b id="bagCount">0</b></button>
-        <button id="menuOpen" aria-label="Open menu" aria-expanded="false">☰</button>
+        <button id="menuOpen" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
       </div>
     </header>
     <div class="hero" id="hero">
@@ -59,6 +59,6 @@
   </main>
   <footer><div class="wrap"><a class="brand" href="#home">Agila Wood Studio</a><p>Agarwood Studio · agilawoodstudio.com</p><a href="#home">Back to Top ↑</a><small>© 2027 Agila Wood Studio</small></div></footer>
   <dialog id="panel"><div class="panel-head"><h2 id="panelTitle"></h2><button id="panelClose" aria-label="Close">×</button></div><div id="panelBody"></div></dialog>
-  <script src="app.js?v=en-1"></script>
+  <script src="app.js?v=responsive-1"></script>
 </body>
 </html>
