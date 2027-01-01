@@ -463,3 +463,43 @@ footer{background:#121a16}
 }
 .portal a+a{margin-left:16px}
 @media(max-width:550px){.portal a+a{margin:12px 0 0}.portal a{display:flex;width:fit-content}}
+
+.feature{width:min(88%,1130px);margin:0 auto;padding:clamp(44px,6vw,90px) 0;border-top:1px solid #a78a6044;display:grid;grid-template-columns:34% 58%;gap:8%;align-items:start}
+.feature>header{position:sticky;top:9vh}
+.feature h2,.objectGuide h2{font:400 clamp(34px,3.45vw,58px)/1.09 Georgia;letter-spacing:-.036em;margin:16px 0 28px}
+.feature h3,.objectGuide h3{font:400 clamp(24px,2vw,34px)/1.18 Georgia;letter-spacing:-.02em;margin:36px 0 14px}
+.feature h3:first-child,.objectGuide h3{margin-top:0}
+.feature p,.objectGuide p,.reading .example p{font:18px/1.78 Georgia;color:#514638;margin:0 0 18px}
+.feature small,.objectGuide small,.reading .example small{font:11px/1.6 Arial;letter-spacing:.15em;color:#89653c;text-transform:uppercase}
+.feature a,.objectGuide a,.reading .example a{display:inline-block;padding:10px 0;border-bottom:1px solid;font:14px Arial;color:#75502c;margin-right:15px}
+.feature .trace{width:90%;display:block;max-height:190px;margin-top:24px;color:#ac7840;overflow:visible}
+.objectGuide{width:min(88%,1130px);margin:auto;padding-block:5vw}
+.objectGuide>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 6%}
+.objectGuide article{border-top:1px solid #ab885966;padding:22px 0}
+.objectGuide article h3{margin-top:14px}
+.reading .example{padding:28px;background:#efe6d7;margin-top:36px}
+.reading .example h2{font-size:32px}
+.optic{position:relative;touch-action:pan-y;isolation:isolate;cursor:zoom-in}
+.optic:hover .still{transform:none}
+.optic canvas{position:absolute;pointer-events:none;width:46%;aspect-ratio:1;top:0;left:0;border-radius:50%;border:1px solid #ffeac9;box-shadow:0 8px 36px #130c0766;opacity:0;transition:opacity .32s}
+.optic.active canvas{opacity:1}
+.optic span{position:absolute;bottom:14px;left:14px;background:#15130dbb;padding:9px 14px;color:#fff6df;font:11px Arial;letter-spacing:.08em;pointer-events:none}
+.optic.active span{opacity:0}
+.read-progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:left;z-index:80;background:#c19256;pointer-events:none;transform:scaleX(0)}
+@media(max-width:800px){
+.feature,.objectGuide>div{display:block}
+.feature>header{position:static}
+.feature .trace{height:90px;margin:12px 0 28px;width:100%}
+.feature p,.objectGuide p,.reading .example p{font-size:17px;line-height:1.7}
+.reading .example{padding:20px}
+.objectGuide{padding:42px 0}
+}
+
+.jump{background:#16221d;color:#f0dbbb;display:flex;flex-wrap:wrap;justify-content:center;gap:0 30px;padding:12px 4%;border-block:1px solid #c8af7550}
+.jump a{display:flex;align-items:center;min-height:44px;font-size:14px}
+.jump a:hover{text-decoration:underline;text-underline-offset:6px}
+@media(max-width:600px){.jump{display:grid;grid-template-columns:repeat(2,1fr);padding:12px 6%;gap:0 8px}.jump a{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){
+ .objectGuide article{transition:transform .65s ease,opacity .65s ease}
+ .objectGuide article.arriving{opacity:.25;transform:translateY(22px)}
+}
