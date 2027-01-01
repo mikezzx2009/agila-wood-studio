@@ -172,6 +172,9 @@ if($('incense'))drawIncense();
 
 async function transformWood(){
  const surface=$('matter'),g=surface.getContext('2d'),images=[$('timber'),$('strand')];
+ for(let i=1;i<=5;i++){
+   const img=new Image();img.src='assets/form-'+i+'.svg';images.push(img);
+ }
  await Promise.all(images.map(i=>i.decode()));
  const grid=document.createElement('canvas');grid.width=540;grid.height=360;
  const gc=grid.getContext('2d',{willReadFrequently:true});
@@ -183,10 +186,19 @@ async function transformWood(){
    ctx.putImageData(pixels,0,0);
    return sprite;
  }
- images[0]=isolate(images[0]);images[1]=isolate(images[1]);
+ images[0]=isolate(images[0]);
+ const arrangement=document.createElement('canvas');
+ arrangement.width=960;arrangement.height=640;
+ const scene=arrangement.getContext('2d');
+ images.slice(1).forEach((img,i)=>{
+   const x=160+320*(i%3),y=160+320*Math.floor(i/3);
+   const width=[292,464,470,448,464,422][i],height=width*2/3;
+   scene.drawImage(isolate(img),x-width/2,y-height/2,width,height);
+ });
+ images[1]=arrangement;
  const count=innerWidth<700?6000:12400;
  function sample(image){
-   gc.clearRect(0,0,540,360);gc.drawImage(image,0,0);
+   gc.clearRect(0,0,540,360);gc.drawImage(image,0,0,540,360);
    const data=gc.getImageData(0,0,540,360).data, points=[];
    for(let n=0;n<data.length;n+=4)if(data[n+3]>160){
      const x=n/4%540-270,y=Math.floor(n/2160)-180;
@@ -198,35 +210,12 @@ async function transformWood(){
  const a=sample(images[0]);function prepare(image){const b=sample(image);
  const groups=Array.from({length:12},()=>[]);
  for(let i=0;i<count;i++){
-   const p=a[i],q=b[i],r=Math.random(),angle=p.angle+.65+Math.random()*1.8;
+   const p=a[i],q={...b[i],x:b[i].x*1.4,y:b[i].y*1.4},r=Math.random(),angle=p.angle+.65+Math.random()*1.8;
    groups[Math.min(11,Math.floor((p.l+q.l)/42))].push({p,q,dx:Math.cos(angle)*r*155,dy:Math.sin(angle)*r*126,size:1.25+Math.random()*2.25,delay:Math.random()*.16});
  }
  return groups;
  }
- let groups=prepare(images[1]);
- const original=images[1],cache=[{image:original,groups}];
- let ticket=0;
- document.querySelectorAll('[data-form]').forEach(button=>button.onclick=async()=>{
-   const index=Number(button.dataset.form),id=++ticket;
-   set(0);
-   const start=performance.now();
-   if(!cache[index]){
-     const image=new Image();
-     image.src='assets/form-'+index+'.svg';
-     await image.decode();
-     const sprite=isolate(image);cache[index]={image:sprite,groups:prepare(sprite)};
-   }
-   if(!reduced.matches)await new Promise(done=>setTimeout(done,Math.max(0,680-performance.now()+start)));
-   if(ticket!==id)return;
-   document.querySelectorAll('[data-form]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-   const label=button.textContent;
-   $('destination').href=routes[index]+'.html';
-   $('destination').textContent='View '+label.toLowerCase()+' ↗';
-   $('formLabel').textContent=label;
-   surface.setAttribute('aria-label','Transform agarwood into '+label.toLowerCase());
-   images[1]=cache[index].image;groups=cache[index].groups;
-   set(1);
- });
+ const groups=prepare(images[1]);
  const colors=['#623b28','#78432a','#925436','#aa683b','#bc7742','#cb8b50','#de9e56','#eab673','#f3c284','#ffce89','#ffdfa4','#fff1cb'];
  let current=0,target=0,request=0,last=0;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -238,7 +227,7 @@ async function transformWood(){
    if(Math.abs(current-target)<.001)current=target;
    const t=current,fade=clamp(Math.min(t,1-t)*5);
    g.clearRect(0,0,960,640);g.save();g.translate(480,320);g.scale(1.25,1.25);
-   if(fade<1){g.globalAlpha=1-fade;g.drawImage(images[t<.5?0:1],-270,-180,540,360)}
+   if(fade<1){g.globalAlpha=1-fade;if(t<.5)g.drawImage(images[0],-270,-180,540,360);else g.drawImage(arrangement,-378,-252,756,504)}
    if(fade>0){
      g.globalAlpha=fade*.9;
      groups.forEach((group,index)=>{
@@ -259,4 +248,4 @@ async function transformWood(){
  surface.onkeydown=e=>{const values={ArrowLeft:target-.08,ArrowRight:target+.08,Home:0,End:1};if(e.key in values){e.preventDefault();set(values[e.key])}};
  paint(performance.now());
 }
-if($('matter'))transformWood();
+if($('matter'))transformWood().catch(()=>{$('matter').replaceWith($('timber'));$('timber').hidden=false;$('timber').style.width='100%'})

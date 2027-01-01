@@ -391,10 +391,10 @@ footer{background:#121a16}
  @keyframes easeAcross{from{translate:-9px}to{translate:9px}}
 }
 
-#forms{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0}
-#forms button{border:0;border-bottom:1px solid transparent;background:none;color:#c4baa9;padding:10px 0;font-size:14px;min-height:44px}
-#forms button[aria-pressed=true],#forms button:hover{color:#ffdda4;border-bottom-color:currentColor}
-@media(max-width:800px){#grain h2 br{display:none}#grain h2{font-size:36px;margin:10px 0}#grain p{margin:4px 0;font-size:15px}#forms{gap:0 14px;margin:0}#grain{gap:0}#grain h2 em:before{content:' '}}
+
+
+
+@media(max-width:800px){#grain h2 br{display:none}#grain h2{font-size:36px;margin:10px 0}#grain p{margin:4px 0;font-size:15px}#grain{gap:0}#grain h2 em:before{content:' '}}
 #grain h2 em:before{content:' '}.inside nav.open{max-height:calc(100dvh - 80px);overflow-y:auto}
 @media(max-width:800px){#matter{width:112%}.legend{margin-top:-8px}}
 
