@@ -1,0 +1,92 @@
+*{box-sizing:border-box}
+:root{--ink:#252019;--paper:#f5f1e9;--gold:#c6a474;--dark:#211b16;--muted:#75695d}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #b98c4d;outline-offset:4px}
+.announcement{height:46px;background:#201b16;color:#e9d7b8;display:flex;align-items:center;justify-content:center;gap:clamp(16px,12vw,190px);font-size:13px;letter-spacing:.05em}
+.announcement button{border:0;background:none;color:#c2a983;font-size:22px}
+.stage{position:relative;color:white;background:#40392d}
+.header{position:absolute;z-index:3;top:0;left:0;width:100%;height:88px;display:flex;align-items:center;justify-content:space-between;padding:0 3%;gap:20px;background:linear-gradient(180deg,rgba(20,17,14,.48),transparent)}
+.brand{display:inline-flex;align-items:center;gap:9px;font-family:Georgia,serif;font-size:clamp(18px,2vw,30px);white-space:nowrap;line-height:1.1}
+.brand-mark{font-size:36px;color:#e5c995}
+.brand small{display:block;font:10px Arial,sans-serif;letter-spacing:.23em;margin-top:4px}
+nav,.tools{display:flex;align-items:center;gap:clamp(12px,1.8vw,32px)}
+nav{font-size:15px;font-weight:600;white-space:nowrap}
+nav a:hover,.tools button:hover{color:#e5c995}
+.nav-group{position:relative;padding:24px 0}
+.dropdown{display:none;position:absolute;top:100%;left:-16px;min-width:145px;background:#282018;color:#fff;padding:10px;box-shadow:0 8px 24px #0004}
+.dropdown a{display:block;padding:10px}
+.nav-group:hover .dropdown,.nav-group:focus-within .dropdown{display:block}
+.tools{gap:13px}
+.tools button{position:relative;background:none;border:0;color:white;padding:5px}
+.tools svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5}
+#bagCount{position:absolute;right:-5px;top:-3px;background:#e2c79b;color:#292019;border-radius:50%;font-size:10px;min-width:16px;height:16px;display:grid;place-items:center}
+#menuOpen{display:none;font-size:23px}
+.hero{height:clamp(470px,78vh,850px);position:relative;background:url('assets/hero.jpg') center center/cover no-repeat;overflow:hidden}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,20,17,.48),rgba(20,18,15,.08) 56%,rgba(20,18,15,.15))}
+.hero-copy{position:absolute;top:48%;left:clamp(28px,10vw,180px);transform:translateY(-45%);max-width:48%;text-shadow:0 2px 20px #0005}
+.hero-copy p{margin:0 0 18px}
+#eyebrow,.section-head span,.story small,.collection-grid small{font-size:12px;letter-spacing:.22em;font-weight:600}
+.hero h1{font-family:Georgia,"Songti SC","SimSun",serif;font-weight:500;font-size:clamp(48px,5.4vw,100px);line-height:1.13;letter-spacing:.04em;margin:0 0 20px}
+#heroSub{font-size:clamp(15px,1.5vw,25px);line-height:1.6}
+.hero-link{display:inline-flex;align-items:center;gap:25px;border:1px solid #e9d6b5;padding:12px 20px;font-size:14px;background:#251b1540}
+.hero-link:hover{background:#e2c79b;color:#211b16;text-shadow:none}
+.dots{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);display:flex;gap:11px}
+.dots button{width:9px;height:9px;border:0;border-radius:50%;padding:0;background:#ffffff70}
+.dots button.active{background:#fff;box-shadow:0 0 0 3px #ffffff45}
+.colorline{height:7px;background:linear-gradient(90deg,#536f82 0 20%,#e2d1b4 20% 40%,#934d3c 40% 60%,#65704c 60% 80%,#bd9955 80%)}
+.wrap{width:min(88%,1440px);margin-inline:auto}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:32px 0}
+.quick a{display:flex;align-items:center;gap:14px;min-height:74px;padding:14px 18px;color:#f6e5ca;background:linear-gradient(90deg,#211912b8,#271b11a0),url('assets/product-2.jpg') center 48%/cover;border:1px solid #9b8059;border-radius:5px}
+.quick a:nth-child(2){background-image:linear-gradient(90deg,#211912b8,#271b1160),url('assets/product-3.jpg')}
+.quick a:nth-child(3){background-image:linear-gradient(90deg,#211912b8,#271b1160),url('assets/product-1.jpg')}
+.quick a:nth-child(4){background-image:linear-gradient(90deg,#211912b8,#271b1160),url('assets/product-6.jpg')}
+.quick i{font:28px Georgia,serif;color:#dec395}
+.quick span{font-weight:600}
+.quick small,.brand small{display:block}
+.quick small{font:12px Georgia,serif;opacity:.85;margin-top:4px}
+.section{padding:55px 0}
+.section-head{text-align:center;margin:0 auto 32px;max-width:720px}
+.section-head span,.collection-grid small,.story small{color:#876742}
+h2,h3{font-family:Georgia,"Songti SC","SimSun",serif;font-weight:500}
+.section-head h2,.story h2{font-size:clamp(30px,3.3vw,54px);margin:8px 0 12px}
+.section-head p,.story p{color:var(--muted);line-height:1.8}
+.collection-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.collection-grid a{position:relative;overflow:hidden;min-height:340px;color:white;background:#4c3829}
+.collection-grid img{width:100%;height:100%;position:absolute;object-fit:cover;transition:transform .4s}
+.collection-grid a:hover img,.product img:hover{transform:scale(1.04)}
+.collection-grid a:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 25%,#160e09b5)}
+.collection-grid a div{position:absolute;z-index:1;bottom:22px;left:24px}
+.collection-grid small{color:#e8d3ae}
+.collection-grid h3{font-size:30px;margin:6px 0}
+.collection-grid span,.story a{font-size:14px}
+.product-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.product{min-width:0}
+.product button{border:0;background:none;color:inherit;text-align:left;padding:0;width:100%}
+.product img{width:100%;aspect-ratio:1;object-fit:cover;display:block;transition:transform .3s}
+.product .image{overflow:hidden}
+.product h3{font-size:17px;margin:12px 0 5px}
+.product p{font-size:13px;color:var(--muted);margin:0}
+.story{min-height:340px;background:linear-gradient(90deg,#eee3d4f5,#eee3d4ac 55%,transparent),url('assets/product-6.jpg') right center/auto 100% no-repeat;background-color:#d7c5ae;display:flex;align-items:center;padding:45px 8%}
+.story div{max-width:520px}
+.story a{border-bottom:1px solid #80633f;padding-bottom:4px}
+.filters{display:flex;justify-content:center;gap:8px;margin-bottom:25px;flex-wrap:wrap}
+.filters button,.action{border:1px solid #9b805d;background:transparent;padding:9px 16px;color:var(--ink)}
+.filters button.active,.action{background:#292019;color:#f9ecd7}
+footer{background:#241c16;color:#e5d1b2;padding:42px 0}
+footer small{display:block;margin-top:22px;opacity:.7}
+dialog{border:1px solid #ad987b;background:var(--paper);color:var(--ink);width:min(460px,94vw);padding:24px;max-height:85vh;overflow:auto}
+dialog::backdrop{background:#16110db0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #cdbca4;margin-bottom:18px}
+.panel-head h2{font-size:25px}
+.panel-head button{border:0;background:none;font-size:28px;color:inherit}
+#panelBody input{width:100%;padding:11px;border:1px solid #bca78c;background:white;margin-bottom:15px}
+#panelBody img{width:100%;max-height:260px;object-fit:cover}
+.panel-row{padding:12px 0;border-bottom:1px solid #d9cbbb;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.panel-row button{border:0;background:none;color:#76522e}
+@media(max-width:1050px){nav{gap:12px;font-size:13px}.header{padding:0 2%}.product-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.header{height:70px;padding:0 16px}.brand{font-size:19px}.brand-mark{font-size:28px}#menuOpen{display:block}nav{display:none;position:absolute;top:70px;left:0;right:0;background:#241c16;padding:16px;flex-direction:column;align-items:stretch}nav.open{display:flex}.nav-group{padding:0}.dropdown{position:static}.hero{height:65vh;min-height:430px;background-position:35% center}.hero-copy{left:24px;max-width:75%}.hero h1{font-size:48px}.quick{grid-template-columns:repeat(2,1fr);gap:8px;padding:18px 0}.quick a{padding:10px;gap:8px}.wrap{width:92%}.collection-grid{grid-template-columns:1fr}.collection-grid a{min-height:260px}.product-grid{grid-template-columns:repeat(2,1fr)}.section{padding:35px 0}.announcement{font-size:11px;gap:12px}.story{background-size:auto 100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
