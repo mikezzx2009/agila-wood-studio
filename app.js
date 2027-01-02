@@ -26,7 +26,27 @@ $('searchOpen').onclick=async()=>{
  setMenu(false);
  openPanel('Search the studio','<input type="search" id="searchInput" placeholder="Try bracelet, resin or distillation" aria-label="Search all pages" autocomplete="off"><div class="suggestions"><button>Bracelet</button><button>Kyara</button><button>Distillation</button><button>Incense</button></div><p id="resultCount" role="status"></p><div id="searchResults"></div>');
  const field=$('searchInput'),results=$('searchResults'),status=$('resultCount');
- field.focus();
+ const panel=$('panel'), viewport=window.visualViewport;
+ function fitSearch(){
+   panel.style.setProperty('--visible-height',(viewport?.height || innerHeight)+'px');
+   panel.style.setProperty('--visible-top',(viewport?.offsetTop || 0)+'px');
+   panel.classList.toggle('compactSearch',(viewport?.height || innerHeight)<490);
+ }
+ panel.classList.add('studioSearch');
+ fitSearch();
+ viewport?.addEventListener('scroll',fitSearch);
+ viewport?.addEventListener('resize',fitSearch);
+ window.addEventListener('resize',fitSearch);
+ panel.addEventListener('close',()=>{
+   viewport?.removeEventListener('scroll',fitSearch);
+   viewport?.removeEventListener('resize',fitSearch);
+   window.removeEventListener('resize',fitSearch);
+   panel.classList.remove('studioSearch','compactSearch');
+   panel.style.removeProperty('--visible-height');
+   panel.style.removeProperty('--visible-top');
+ },{once:true});
+ field.enterKeyHint='search';
+ field.focus({preventScroll:true});
  let corpus=products.map((p,i)=>[routes[i],p.name,'Object',p.description+' '+p.category]);
  function render(){
    const term=simplify(field.value).trim(),words=term.split(/\s+/);
@@ -38,9 +58,10 @@ $('searchOpen').onclick=async()=>{
    }).filter(r=>term?r.matches:['collection','our-studio','film','library','field-notes'].includes(r.url)).sort((a,b)=>b.score-a.score);
    status.textContent=term?(scores.length?scores.length+(scores.length===1?' result':' results'):'No results. Try a shorter phrase.'):'Start exploring';
    results.replaceChildren();
+   results.scrollTop=0;
    for(const hit of scores){
      const a=document.createElement('a'),label=document.createElement('small'),title=document.createElement('strong');
-     a.href=hit.url+'.html';label.textContent=hit.tag;title.textContent=hit.name+' ↗';a.append(label,title);
+     a.href=hit.url+'.html';label.textContent=hit.tag;title.textContent=hit.name+' ↗︎';a.append(label,title);
      if(term&&hit.at>=0){
        const preview=document.createElement('span');let start=Math.max(0,hit.at-32);
        if(start>0)start=hit.text.lastIndexOf(' ',start)+1;
@@ -361,3 +382,4 @@ if(!calm.matches){
  addEventListener('pageswap',e=>{if(e.viewTransition&&e.activation?.entry)nameFrame(e.activation.entry.url,e.viewTransition)});
  addEventListener('pagereveal',e=>{if(e.viewTransition&&window.navigation?.activation?.from)nameFrame(navigation.activation.from.url,e.viewTransition)});
 }
+
