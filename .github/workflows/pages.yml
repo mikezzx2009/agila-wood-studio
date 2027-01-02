@@ -22,8 +22,22 @@ jobs:
       - name: Prepare static files
         run: |
           mkdir _site
-          cp index.html style.css app.js _site/
+          cp *.html style.css app.js reference.js notebook.js sculpt.js film.txt catalogue.json mark.svg robots.txt sitemap.xml CNAME _site/
           cp -R assets _site/
+          cd _site
+          node <<'NODE'
+          const fs = require('node:fs')
+          JSON.parse(fs.readFileSync('catalogue.json', 'utf8'))
+          for (const page of fs.readdirSync('.').filter(name => name.endsWith('.html'))) {
+            const html = fs.readFileSync(page, 'utf8')
+            for (const [, link] of html.matchAll(/\b(?:href|src|poster)=["']([^"']+)["']/gi)) {
+              const url = new URL(link, 'https://agilawoodstudio.com/')
+              if (url.origin !== 'https://agilawoodstudio.com') continue
+              const path = decodeURIComponent(url.pathname.slice(1)) || 'index.html'
+              if (!fs.existsSync(path)) throw new Error(page + ' missing ' + path)
+            }
+          }
+          NODE
       - uses: actions/upload-pages-artifact@v3
       - name: Deploy
         id: deployment
