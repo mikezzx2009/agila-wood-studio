@@ -33,9 +33,34 @@ const frames=Array.from({length:5},(_,stage)=>points.map(([u,v,w,r])=>{
  }
  return [x,y,z,Math.floor(r*3)];
 }));
+const jump=document.createElement('select');
+jump.className='jumpSteps';jump.setAttribute('aria-label','Workshop step');
+const anchors=[...panel.parentElement.querySelectorAll('a[href^="#"]')];
+anchors.forEach(a=>jump.add(new Option(a.textContent,a.hash)));
+panel.after(jump);
+jump.onchange=()=>{location.hash=jump.value;document.querySelector(jump.value).scrollIntoView();jump.blur()};
+const stop=document.createElement('button');
+stop.className='spinPause';panel.append(stop);
+let paused=motion.matches;
+function pauseLabel(){
+ stop.textContent=paused?'▷':'Ⅱ';
+ stop.setAttribute('aria-label',paused?'Resume rotation':'Pause rotation');
+ stop.title=stop.getAttribute('aria-label');
+}
+pauseLabel();
+let spin=0,prevTime=0;
+stop.onclick=()=>{paused=!paused;pauseLabel();wake()};
+motion.addEventListener('change',()=>{paused=motion.matches;pauseLabel();wake()});
+function highlight(){
+ let index=-1;anchors.forEach((a,i)=>{if(document.querySelector(a.hash).getBoundingClientRect().top<=innerHeight*.49)index=i});
+ index=Math.max(0,index);
+ if(document.activeElement!==jump)jump.selectedIndex=index;
+ anchors.forEach((a,i)=>{if(i===index)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
+}
+jump.onblur=highlight;
 let active=true,raf=0,pointer=0,drag=0,target=0,value=0,last=-1;
 function update(){
- const mid=innerHeight*.52;
+ highlight();const mid=innerHeight*.49;
  let p=0;
  steps.slice(1).forEach((el,i)=>{const top=el.getBoundingClientRect().top;if(top<mid+160)p=i+Math.min(1,(mid+160-top)/270)});
  target=p;
@@ -46,7 +71,7 @@ function update(){
 function wake(){if(active&&!raf&&!document.hidden)raf=requestAnimationFrame(draw)}
 function draw(ms){
  raf=0;if(!active)return;
- const t=motion.matches?0:ms*.00022;
+ if(!paused)spin+=Math.min(40,ms-prevTime)*.00022;prevTime=ms;const t=spin;
  value+=(target-value)*(motion.matches?1:.105);pointer+=(drag-pointer)*.06;
  const n=Math.min(3,Math.floor(value)),q=value-n,h=q*q*(3-2*q),wave=sin(h*PI);
  const rot=.3+.37*sin(t)+pointer+value*.36,tilt=(kind===0?.29+.43*h*(n===3):.18)+.09*cos(t);
@@ -59,10 +84,10 @@ function draw(ms){
    buckets[Math.max(0,Math.min(8,Math.floor(3+front*4)+from[3]))].push(360+(x*c+z*d)*scale,300+(y*e-depth*l)*scale)
  }
  buckets.forEach((arr,i)=>{ctx.fillStyle='rgba(255,'+(154+11*i)+','+(69+15*i)+','+(.15+i*.094)+')';const s=1.3+i*.23;for(let j=0;j<arr.length;j+=2)ctx.fillRect(arr[j],arr[j+1],s,s)});
- if(!motion.matches)wake()
+ if(!paused||Math.abs(target-value)>.002||Math.abs(drag-pointer)>.005)wake()
 }
 canvas.onpointermove=e=>{const r=canvas.getBoundingClientRect();drag=((e.clientX-r.left)/r.width-.5)*2.6;wake()};
-canvas.onpointerleave=()=>drag=0;
+canvas.onpointerleave=()=>{drag=0;wake()};
 new IntersectionObserver(([entry])=>{active=entry.isIntersecting;if(active)update()}).observe(panel);
 addEventListener('scroll',update,{passive:true});addEventListener('resize',update);document.addEventListener('visibilitychange',wake);motion.addEventListener('change',update);update();
 })();

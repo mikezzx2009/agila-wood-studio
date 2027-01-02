@@ -54,7 +54,7 @@ $('searchOpen').onclick=async()=>{
  document.querySelectorAll('.suggestions button').forEach(b=>b.onclick=()=>{field.value=b.textContent;render();field.focus()});
  status.textContent='Loading the index…';
  try{
-   searchIndex??=fetch('catalogue.json?v=13').then(r=>{if(!r.ok)throw Error();return r.json()});
+   searchIndex??=fetch('catalogue.json?v=14').then(r=>{if(!r.ok)throw Error();return r.json()});
    corpus=await searchIndex;render();
  }catch{searchIndex=null;render();status.textContent='Showing objects only. The full index is unavailable.'}
 };
